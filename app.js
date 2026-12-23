@@ -97,6 +97,15 @@
     return (DATA.negocio.whatsapp || '').replace(/\D/g, '');
   }
 
+  function displayPhone() {
+    var number = whatsappNumber();
+    if (number.length === 11 && number.slice(0, 2) === '34') {
+      var local = number.slice(2);
+      return '+34 ' + local.slice(0, 3) + ' ' + local.slice(3, 5) + ' ' + local.slice(5, 7) + ' ' + local.slice(7);
+    }
+    return '+' + number;
+  }
+
   /* Errores ---------------------------------------------------------------- */
 
   function showError(fieldId, message) {
@@ -561,7 +570,12 @@
       return;
     }
     if (state.canal === 'whatsapp') {
-      window.open(url, '_blank', 'noopener');
+      var opened = window.open(url, '_blank');
+      if (opened) {
+        opened.opener = null;
+      } else {
+        window.location.href = url;
+      }
     } else {
       window.location.href = url;
     }
@@ -572,8 +586,8 @@
     var retry = $('#confirm-retry');
 
     $('#confirm-text').textContent = isWhatsapp
-      ? 'Hemos preparado tu mensaje de WhatsApp con el resumen de la solicitud.'
-      : 'Hemos abierto tu aplicación de correo con el resumen de la solicitud.';
+      ? 'Hemos intentado abrir WhatsApp con el resumen. Si no se ha abierto, usa uno de los botones.'
+      : 'Hemos intentado abrir tu aplicación de correo con el resumen. Si no se ha abierto, usa uno de los botones.';
 
     retry.textContent = isWhatsapp ? 'Abrir WhatsApp de nuevo' : 'Abrir el correo de nuevo';
     if (url) {
@@ -582,6 +596,25 @@
     } else {
       retry.hidden = true;
     }
+
+    var gmail = $('#confirm-gmail');
+    gmail.href = 'https://mail.google.com/mail/?view=cm&fs=1' +
+      '&to=' + encodeURIComponent(DATA.negocio.email) +
+      '&su=' + encodeURIComponent(message.subject) +
+      '&body=' + encodeURIComponent(message.body);
+
+    var whatsapp = $('#confirm-whatsapp');
+    var waUrl = whatsappUrl('*' + message.subject + '*\n\n' + message.body);
+    if (waUrl) {
+      whatsapp.href = waUrl;
+      whatsapp.hidden = false;
+    } else {
+      whatsapp.hidden = true;
+    }
+
+    $('#confirm-contact').textContent = 'También puedes escribir directamente a ' +
+      DATA.negocio.email +
+      (whatsappNumber() ? ' o al WhatsApp ' + displayPhone() : '') + '.';
 
     $('#confirm-message').textContent = 'Asunto: ' + message.subject + '\n\n' + message.body;
     $('#copy-feedback').textContent = '';
@@ -827,6 +860,13 @@
     var footerEmail = $('#footer-email');
     footerEmail.textContent = DATA.negocio.email;
     footerEmail.href = 'mailto:' + DATA.negocio.email;
+
+    var footerWhatsapp = $('#footer-whatsapp');
+    if (whatsappNumber()) {
+      footerWhatsapp.textContent = 'WhatsApp ' + displayPhone();
+      footerWhatsapp.href = 'https://wa.me/' + whatsappNumber();
+      footerWhatsapp.hidden = false;
+    }
 
     goTo(state.step, { noFocus: true, noScroll: true, skipSave: true });
   }
