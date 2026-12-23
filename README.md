@@ -26,7 +26,7 @@ y visita `http://localhost:8000`.
 Todo lo editable está en `data.js`:
 
 - `negocio.email`: correo que recibe las solicitudes. Ahora mismo apunta al de pruebas (`candodelacuadra@gmail.com`); antes de publicar debe ser `enodifusion@gmail.com`.
-- `negocio.whatsapp`: número con prefijo de país, sin espacios. Si está vacío, la opción de WhatsApp aparece desactivada.
+- `negocio.whatsapp`: número con prefijo de país, sin espacios (ahora `34600255567`, el 600 255 567 con +34).
 - `catas`: nombre, precio por persona, mínimo de personas, descripción y lo que incluye cada cata.
 
 ## Cómo funciona
@@ -44,7 +44,7 @@ Pensado para Netlify: conecta el repositorio o arrastra la carpeta. No hay paso 
 
 ## Pendiente
 
-- Número de WhatsApp del negocio.
 - Logo e imágenes de las catas (hoy se usan marcadores de color con emoji).
 - Cambiar el email de pruebas por el de producción antes de publicar.
+- Deploy en Netlify.
 - Futuro: pasarela de pago online, emisión del bono con código único y panel de administración.

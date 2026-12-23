@@ -11,7 +11,7 @@ window.ENOREGALO_DATA = {
     email: 'candodelacuadra@gmail.com',
     // Número con prefijo de país, sin espacios ni símbolos. Ejemplo: '34600111222'
     // Si está vacío, la opción de WhatsApp se desactiva.
-    whatsapp: '',
+    whatsapp: '34600255567',
     condiciones: 'https://www.enodifusion.com/condiciones-bono-regalo/',
     privacidad: 'https://www.enodifusion.com/politica-privacidad/'
   },
