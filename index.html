@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5a1f2d">
+  <meta name="description" content="Regala una cata de vinos de Enodifusion. Elige la experiencia, dinos a quién se la regalas y recibe tu bono por email o WhatsApp.">
+  <title>EnoRegalo · Regala una cata de vinos · Enodifusion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <a class="brand" href="https://www.enodifusion.com" aria-label="Enodifusion · ir a la web principal">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span class="brand-text">
+        <strong>Enodifusion</strong>
+        <span class="brand-badge">EnoRegalo</span>
+      </span>
+    </a>
+  </header>
+
+  <div class="progress-wrap">
+    <nav aria-label="Progreso de la solicitud">
+      <ol class="progress" id="progress">
+        <li>
+          <button type="button" class="progress-step is-active" data-goto="1" aria-current="step">
+            <span class="num" aria-hidden="true">1</span><span class="label">Cata</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="progress-step" data-goto="2" disabled>
+            <span class="num" aria-hidden="true">2</span><span class="label">Agasajados</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="progress-step" data-goto="3" disabled>
+            <span class="num" aria-hidden="true">3</span><span class="label">Regala</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="progress-step" data-goto="4" disabled>
+            <span class="num" aria-hidden="true">4</span><span class="label">Enviar</span>
+          </button>
+        </li>
+      </ol>
+    </nav>
+  </div>
+
+  <main id="main" class="app">
+    <div class="notice notice-draft" id="draft-notice" hidden>
+      <p>Hemos recuperado una solicitud sin terminar.</p>
+      <div class="notice-actions">
+        <button type="button" class="btn btn-small btn-primary" id="draft-continue">Continuar</button>
+        <button type="button" class="link" id="draft-reset">Empezar de nuevo</button>
+      </div>
+    </div>
+
+    <form id="wizard" novalidate>
+      <!-- Paso 1 · Cata -->
+      <section class="step card" id="step-1" data-step="1" aria-labelledby="step-1-title">
+        <p class="eyebrow">Paso 1 de 4</p>
+        <h2 id="step-1-title" tabindex="-1">Elige la cata</h2>
+        <p class="lead">¿Qué experiencia quieres regalar?</p>
+
+        <div class="cata-grid" id="cata-list" role="radiogroup" aria-labelledby="step-1-title" aria-required="true"></div>
+        <p class="field-error" id="error-cata" role="alert" hidden></p>
+
+        <div class="step-actions">
+          <span></span>
+          <button type="button" class="btn btn-primary" id="next-1" disabled>Continuar</button>
+        </div>
+      </section>
+
+      <!-- Paso 2 · Agasajados -->
+      <section class="step card" id="step-2" data-step="2" aria-labelledby="step-2-title" hidden>
+        <p class="eyebrow">Paso 2 de 4</p>
+        <h2 id="step-2-title" tabindex="-1">Los agasajados</h2>
+        <p class="lead">¿A quién le regalas la cata?</p>
+
+        <div class="choice-chip">
+          <span id="chosen-cata">Elige una cata</span>
+          <button type="button" class="link" data-goto="1">Cambiar</button>
+        </div>
+
+        <div class="field">
+          <label for="nombres">Nombre o nombres <span class="req" aria-hidden="true">*</span></label>
+          <input id="nombres" name="nombres" type="text" autocomplete="off" required aria-describedby="error-nombres">
+          <p class="field-error" id="error-nombres" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="personas">Número de personas <span class="req" aria-hidden="true">*</span></label>
+          <div class="stepper">
+            <button type="button" class="stepper-btn" id="personas-menos" aria-label="Quitar una persona">−</button>
+            <input id="personas" name="personas" type="number" inputmode="numeric" min="1" max="20" step="1" value="1" required
+                   aria-describedby="personas-hint error-personas">
+            <button type="button" class="stepper-btn" id="personas-mas" aria-label="Añadir una persona">+</button>
+          </div>
+          <p class="hint" id="personas-hint">El precio se calcula por persona.</p>
+          <p class="field-error" id="error-personas" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email-agasajado">Email del regalado <span class="optional">(opcional)</span></label>
+          <input id="email-agasajado" name="email-agasajado" type="email" autocomplete="off"
+                 aria-describedby="error-email-agasajado">
+          <p class="field-error" id="error-email-agasajado" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="telefono-agasajado">Teléfono del regalado <span class="optional">(opcional)</span></label>
+          <input id="telefono-agasajado" name="telefono-agasajado" type="tel" autocomplete="off"
+                 aria-describedby="error-telefono-agasajado">
+          <p class="field-error" id="error-telefono-agasajado" hidden></p>
+        </div>
+
+        <p class="estimate" id="estimate-2" aria-live="polite"></p>
+        <p class="hint">El precio final lo confirma Enodifusion.</p>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost" data-goto="1">Volver</button>
+          <button type="button" class="btn btn-primary" id="next-2">Continuar</button>
+        </div>
+      </section>
+
+      <!-- Paso 3 · Quien regala -->
+      <section class="step card" id="step-3" data-step="3" aria-labelledby="step-3-title" hidden>
+        <p class="eyebrow">Paso 3 de 4</p>
+        <h2 id="step-3-title" tabindex="-1">Quien regala</h2>
+        <p class="lead">Así sabemos quién hace la solicitud.</p>
+
+        <div class="field">
+          <label for="nombre-comprador">Nombre <span class="req" aria-hidden="true">*</span></label>
+          <input id="nombre-comprador" name="nombre-comprador" type="text" autocomplete="name" required
+                 aria-describedby="error-nombre-comprador">
+          <p class="field-error" id="error-nombre-comprador" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email-comprador">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="email-comprador" name="email-comprador" type="email" autocomplete="email" required
+                 aria-describedby="error-email-comprador">
+          <p class="field-error" id="error-email-comprador" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="telefono-comprador">Teléfono <span class="optional">(opcional)</span></label>
+          <input id="telefono-comprador" name="telefono-comprador" type="tel" autocomplete="tel"
+                 aria-describedby="error-telefono-comprador">
+          <p class="field-error" id="error-telefono-comprador" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="observaciones">Observaciones <span class="optional">(opcional)</span></label>
+          <textarea id="observaciones" name="observaciones" rows="4" maxlength="300"
+                    aria-describedby="obs-count error-observaciones"></textarea>
+          <p class="hint" id="obs-count">0 / 300</p>
+          <p class="field-error" id="error-observaciones" hidden></p>
+        </div>
+
+        <div class="check">
+          <input type="checkbox" id="acepta" required aria-describedby="error-acepta">
+          <label for="acepta">
+            He leído y acepto las <a href="https://www.enodifusion.com/condiciones-bono-regalo/" target="_blank" rel="noopener">condiciones del bono regalo</a>.
+            Entiendo que la compra será efectiva al pagar y que mis datos se tratan según la
+            <a href="https://www.enodifusion.com/politica-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.
+          </label>
+        </div>
+        <p class="field-error" id="error-acepta" hidden></p>
+
+        <div class="hp" aria-hidden="true">
+          <label for="empresa">No rellenar</label>
+          <input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost" data-goto="2">Volver</button>
+          <button type="button" class="btn btn-primary" id="next-3">Continuar</button>
+        </div>
+      </section>
+
+      <!-- Paso 4 · Resumen y envío -->
+      <section class="step card" id="step-4" data-step="4" aria-labelledby="step-4-title" hidden>
+        <p class="eyebrow">Paso 4 de 4</p>
+        <h2 id="step-4-title" tabindex="-1">Revisa y envía</h2>
+        <p class="lead">Comprueba los datos antes de preparar tu solicitud.</p>
+
+        <div class="summary-block">
+          <div class="summary-head">
+            <h3>Cata</h3>
+            <button type="button" class="link" data-goto="1">Editar</button>
+          </div>
+          <p id="summary-cata"></p>
+        </div>
+
+        <div class="summary-block">
+          <div class="summary-head">
+            <h3>Agasajados</h3>
+            <button type="button" class="link" data-goto="2">Editar</button>
+          </div>
+          <p id="summary-agasajados"></p>
+        </div>
+
+        <div class="summary-block">
+          <div class="summary-head">
+            <h3>Quien regala</h3>
+            <button type="button" class="link" data-goto="3">Editar</button>
+          </div>
+          <p id="summary-comprador"></p>
+          <p class="summary-obs" id="summary-obs-block" hidden>
+            <span class="summary-obs-label">Observaciones:</span>
+            <span id="summary-observaciones"></span>
+          </p>
+        </div>
+
+        <p class="total" id="summary-total"></p>
+
+        <div class="notice notice-warning">
+          <p><strong>La solicitud no confirma la compra.</strong> Recibirás el precio por email o WhatsApp y la compra será efectiva al pagar.</p>
+        </div>
+
+        <fieldset class="canal">
+          <legend>¿Cómo prefieres enviarla?</legend>
+          <div class="canal-options">
+            <label class="canal-option">
+              <input type="radio" name="canal" value="email" checked>
+              <span>Email</span>
+            </label>
+            <label class="canal-option">
+              <input type="radio" name="canal" value="whatsapp">
+              <span>WhatsApp</span>
+            </label>
+          </div>
+          <p class="hint" id="whatsapp-hint" hidden>De momento, envía tu solicitud por email.</p>
+        </fieldset>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost" data-goto="3">Volver</button>
+          <button type="submit" class="btn btn-primary" id="send">Enviar solicitud</button>
+        </div>
+      </section>
+
+      <!-- Confirmación -->
+      <section class="step card step-confirm" id="step-5" data-step="5" aria-labelledby="step-5-title" hidden>
+        <div class="confirm-icon" aria-hidden="true">✓</div>
+        <h2 id="step-5-title" tabindex="-1">¡Solicitud preparada!</h2>
+        <p class="confirm-text" id="confirm-text"></p>
+
+        <div class="confirm-actions">
+          <a class="btn btn-primary" id="confirm-retry" href="#">Abrir el correo de nuevo</a>
+          <button type="button" class="btn btn-ghost" id="confirm-copy">Copiar mensaje</button>
+        </div>
+        <p class="hint" id="copy-feedback" role="status"></p>
+
+        <details class="message-preview">
+          <summary>Ver el mensaje</summary>
+          <pre id="confirm-message"></pre>
+        </details>
+
+        <h3 class="confirm-subtitle">Qué pasa ahora</h3>
+        <ol class="confirm-steps">
+          <li>Revisamos la disponibilidad.</li>
+          <li>Te enviamos el precio.</li>
+          <li>Pagas por Bizum, transferencia o metálico.</li>
+          <li>Recibes el bono por email o WhatsApp · válido 1 año desde su emisión.</li>
+        </ol>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-ghost" id="start-over">Volver al inicio</button>
+          <a class="link" href="https://www.enodifusion.com/condiciones-bono-regalo/" target="_blank" rel="noopener">Ver condiciones</a>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Enodifusion · EnoRegalo</p>
+    <p class="footer-links">
+      <a href="https://www.enodifusion.com/condiciones-bono-regalo/" target="_blank" rel="noopener">Condiciones del bono</a>
+      <a href="https://www.enodifusion.com/politica-privacidad/" target="_blank" rel="noopener">Privacidad</a>
+      <a id="footer-email" href="#">Contacto</a>
+    </p>
+  </footer>
+
+  <noscript>
+    <style>#wizard, .progress-wrap { display: none; }</style>
+    <div class="noscript">
+      <p><strong>Este asistente necesita JavaScript.</strong> Si lo prefieres, solicita tu eno regalo escribiendo a
+        <a href="mailto:enodifusion@gmail.com">enodifusion@gmail.com</a>.</p>
+    </div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
